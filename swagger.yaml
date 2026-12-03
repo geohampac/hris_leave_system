@@ -1,0 +1,33 @@
+openapi: 3.0.3
+info:
+  title: HRIS & Leave Management API
+  version: 1.0.0
+paths:
+  /api/leaves.php:
+    get:
+      summary: List leave requests
+      responses:
+        '200':
+          description: List of leave requests
+    post:
+      summary: Create leave request
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                user_id:
+                  type: integer
+                leave_type:
+                  type: string
+                start_date:
+                  type: string
+                end_date:
+                  type: string
+                reason:
+                  type: string
+      responses:
+        '201':
+          description: Created
